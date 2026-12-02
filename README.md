@@ -48,6 +48,8 @@ python scripts/new_day.py 5
 ```
 This creates a the folder hierarchy and python module templates for day 5 in 2025 folder.
 
+The script creates the year folder if neccessary.
+
 # 🙏 Big Thanks
 
 Huge shoutout to the people who make this easier and more fun:

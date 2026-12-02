@@ -2,6 +2,7 @@
 '''Script to create directory structure and template files for a new AoC's Day.'''
 import sys
 from pathlib import Path
+from datetime import datetime, timezone
 
 PART1_TEMPLATE = """
 from pathlib import Path
@@ -93,6 +94,7 @@ def create_day(day: int, year: int = 2025) -> None:
 
 
 if __name__ == '__main__':
+    current_year = datetime.now(timezone.utc).year
     if len(sys.argv) > 2:
         sys.exit('Usage: python scripts/new_day.py [day_number]')
 
@@ -105,9 +107,9 @@ if __name__ == '__main__':
             sys.exit('Argument day_number must be a valid day number')
     else:
         # Auto-detect next day
-        day = find_next_day()
+        day = find_next_day(current_year)
         if day > 25:
             sys.exist('All 25 days already exist!')
         print(f'Detected day {day} automagically')
 
-    create_day(day)
+    create_day(day, current_year)
